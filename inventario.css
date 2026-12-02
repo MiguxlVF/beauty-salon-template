@@ -1,0 +1,95 @@
+/* Mi Salón · inventario con códigos de barras (escáner, conteo físico y reporte). Se carga después de theme.css. */
+
+/* ---------- Escáner a pantalla completa ---------- */
+.scan{position:fixed;inset:0;z-index:70;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--night,#1a0b22);color:#fff;animation:fade .2s var(--ease)}
+.scan-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.scan-top b{font-size:1rem}
+.scan-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+.scan-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
+.scan-btn[aria-pressed="true"]{background:#ffe28a;border-color:#ffe28a;color:#2a1a00}
+.scan-view{position:relative;overflow:hidden;display:grid;place-items:center;min-height:180px}
+.scan-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan-frame{position:relative;width:min(78%,420px);aspect-ratio:1.7;border-radius:18px;box-shadow:0 0 0 2000px rgba(10,4,14,.45);border:2px solid rgba(255,255,255,.85);transition:border-color .2s}
+.scan-frame::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:2px;border-radius:2px;background:#ff6b8a;box-shadow:0 0 12px #ff6b8a;animation:scan-line 2.2s ease-in-out infinite}
+@keyframes scan-line{0%,100%{transform:translateY(-38px)}50%{transform:translateY(38px)}}
+.scan-flash{position:absolute;right:16px;bottom:14px}
+.scan-msg{position:absolute;left:16px;right:16px;top:12px;text-align:center;font-size:.86rem;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.scan.sin-camara .scan-view{min-height:0}
+.scan.sin-camara .scan-frame{display:none}
+.scan.sin-camara .scan-msg{position:static;padding:18px 16px;text-shadow:none;color:rgba(255,255,255,.85)}
+.scan.is-ok .scan-frame{border-color:#4ade80;animation:scan-pulse .45s var(--ease)}
+.scan.is-warn .scan-frame{border-color:#fbbf24;animation:scan-pulse .45s var(--ease)}
+.scan.is-ok .scan-view::after,.scan.is-warn .scan-view::after{content:"";position:absolute;inset:0;background:#4ade80;opacity:0;animation:scan-blink .45s ease-out;pointer-events:none}
+.scan.is-warn .scan-view::after{background:#fbbf24}
+@keyframes scan-pulse{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes scan-blink{0%{opacity:.35}100%{opacity:0}}
+.scan-panel{background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px;max-height:56vh;overflow:auto}
+.scan.sin-camara .scan-panel{border-radius:22px 22px 0 0;align-self:end}
+.scan-manual{display:flex;gap:8px}
+.scan-manual .input{flex:1;min-width:0}
+.scan-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;animation:rise .25s var(--ease)}
+.scan-card .simg,.cnt-row .simg{width:72px;height:72px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;display:block}
+.scan-info{display:grid;gap:3px;min-width:0;font-size:.9rem}
+.scan-info b{font-size:1rem;overflow-wrap:anywhere}
+.scan-info .btn{justify-self:start;margin-top:6px}
+.scan-card.is-new b{color:var(--warn)}
+.scan-n{display:inline-block;margin-top:4px;padding:4px 10px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:700;justify-self:start}
+@media (prefers-reduced-motion: reduce){.scan-frame::after{animation:none}.scan.is-ok .scan-frame,.scan.is-warn .scan-frame{animation:none}}
+
+/* ---------- Pantalla del conteo ---------- */
+.cnt{display:grid;gap:16px;min-width:0}
+.cnt-top{justify-content:space-between}
+.cnt-top .row{gap:8px}
+.cnt-actions .btn{flex:0 1 auto}
+.cnt-add{display:flex;gap:8px}
+.cnt-add .input{flex:1;min-width:0}
+.cnt-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cnt-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.cnt-row .simg{width:48px;height:48px;border-radius:10px}
+.cnt-info{display:grid;gap:2px;min-width:0}
+.cnt-info b{overflow-wrap:anywhere}
+.cnt-info .sub{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.cnt-info .btn{justify-self:start}
+.cnt-step{display:flex;align-items:center;gap:4px}
+.cnt-step .input{width:64px;height:32px;padding:0 6px;text-align:center}
+.cnt-foot{justify-content:flex-end}
+.cnt-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cnt-cta h2{font-size:1.02rem}
+.cnt-neg{color:var(--bad)}
+.cnt-pos{color:var(--ok)}
+.cnt-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+.cnt-bar i{display:block;height:100%}
+.cnt-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
+.cnt-legend li{display:flex;align-items:center;gap:6px}
+.cnt-legend i{width:10px;height:10px;border-radius:3px}
+.cnt-legend b{color:var(--ink)}
+.t-bad{background:var(--bad)}.t-ok{background:var(--ok)}.t-warn{background:#d39b2a}.t-brand{background:var(--brand-tint,#d9bbf5)}
+.cnt-group{padding:0;overflow:hidden}
+.cnt-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;cursor:pointer;list-style:none}
+.cnt-group summary::-webkit-details-marker{display:none}
+.cnt-group summary h2{font-size:1rem}
+.cnt-group summary .ico{transition:transform .2s var(--ease)}
+.cnt-group[open] summary .ico{transform:rotate(90deg)}
+.cnt-group .table-wrap{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.cnt-aj{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cnt-aj small{display:block}
+
+@media (max-width: 560px){
+  .cnt-row{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"img info del" "step step step"}
+  .cnt-row .simg{grid-area:img;width:44px;height:44px}
+  .cnt-info{grid-area:info}
+  .cnt-row > .btn{grid-area:del}
+  .cnt-step{grid-area:step;justify-content:flex-end}
+  .cnt-step .btn-icon{width:40px;height:40px}
+  .cnt-step .input{height:40px;width:80px}
+  .cnt-actions .btn{flex:1 1 auto}
+  .cnt-cta .btn{width:100%}
+  .cnt-group summary{padding:14px 16px}
+}
+.scan-nativo{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;white-space:nowrap}
+
+/* Sugerencia por código de barras */
+.ext-card .simg{background:#fff}
+.ext-card .simg img{object-fit:contain}
+.ext-card .input{margin:6px 0}
+#pd-sug .scan-card{margin-top:8px}

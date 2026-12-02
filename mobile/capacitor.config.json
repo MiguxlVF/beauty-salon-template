@@ -1,0 +1,18 @@
+{
+  "appId": "com.example.salon",
+  "appName": "Mi Salón",
+  "webDir": "www",
+  "backgroundColor": "#1a0b22",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#1a0b22",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": { "style": "LIGHT", "backgroundColor": "#1a0b22" }
+  }
+}
