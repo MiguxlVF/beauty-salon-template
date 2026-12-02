@@ -1,7 +1,7 @@
 /* Mi Salón · service worker: permite instalar la app y abrirla con señal débil.
    Siempre intenta traer la versión más nueva; usa la copia guardada solo si no hay internet.
    Nunca guarda las respuestas de la API (datos del salón). */
-const CACHE = 'salon-v22';
+const CACHE = 'salon-v23';
 const BASE = ['/', '/index.html', '/styles.css', '/theme.css', '/inventario.css', '/landing.css', '/config.js', '/data.js', '/art.js', '/qr.js', '/app.js', '/exportar.js', '/carrusel.js', '/portal.js', '/portal-app.js', '/img/logo.svg', '/videos.js', '/app-movil.js', '/motion.js', '/nube.js', '/inventario.js', '/app-native.js', '/main.js', '/icon.svg', '/manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

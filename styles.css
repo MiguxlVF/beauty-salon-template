@@ -1546,3 +1546,5 @@ a,button,.chip,.choice,.cal-day,label.check,label.switch{-webkit-tap-highlight-c
 .dia-opt input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
 .dias-rapido{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .dias-rapido .chip{height:32px;font-size:.8rem}
+/* Reduced motion turns animations off; draw the checkmark complete instead of leaving it hidden */
+@media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0}}
