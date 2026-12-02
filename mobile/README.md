@@ -1,4 +1,4 @@
-# App móvil de Yo & Es (Android e iOS)
+# App móvil de Mi Salón (Android e iOS)
 
 La app usa el mismo código que la web y la misma API de Cloudflare. Lo que cambia es la experiencia: al abrirse dentro de la app aparece la presentación de bienvenida, el inicio compacto y la barra inferior, y el escáner de códigos usa la cámara nativa.
 
@@ -19,7 +19,7 @@ npx cap add android
 npx cap add ios          # solo en Mac
 ```
 
-Antes de compilar, revisa el identificador de la app en `capacitor.config.json` (`com.yoes.salon`). Es permanente en las tiendas: cámbialo ahora si prefieres otro.
+Antes de compilar, revisa el identificador de la app en `capacitor.config.json` (`com.example.salon`). Es permanente en las tiendas: cámbialo ahora si prefieres otro.
 
 Para los íconos y la pantalla de inicio a partir del logo:
 
@@ -34,13 +34,13 @@ npx capacitor-assets generate --iconBackgroundColor "#1a0b22" --splashBackground
 La app necesita saber dónde está publicada la web (su API). Pon la dirección https real:
 
 ```bash
-YOES_API_URL=https://tu-dominio npm run sync
+SALON_API_URL=https://tu-dominio npm run sync
 ```
 
 En PowerShell:
 
 ```powershell
-$env:YOES_API_URL="https://tu-dominio"; npm run sync
+$env:SALON_API_URL="https://tu-dominio"; npm run sync
 ```
 
 Después:
