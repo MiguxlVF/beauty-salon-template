@@ -247,7 +247,7 @@ const NAV = [
   ['Negocio', [['servicios', 'Servicios', 'scissors'], ['inventario', 'Inventario', 'package'], ['empleados', 'Empleados', 'badge'], ['finanzas', 'Finanzas', 'wallet']]],
   ['Crecimiento', [['reportes', 'Reportes', 'chart'], ['fidelizacion', 'Fidelización', 'gift'], ['whatsapp', 'WhatsApp', 'message'], ['ajustes', 'Ajustes', 'gear']]],
 ];
-const brandHTML = (href = '#inicio', sub = '') => `<a class="logo" href="${href}" aria-label="Mi Salón, inicio"><span class="full">Yo</span><span class="amp">&amp;</span><span class="full">Es</span>${sub ? `<small>${sub}</small>` : ''}</a>`;
+const brandHTML = (href = '#inicio', sub = '') => `<a class="logo" href="${href}" aria-label="Mi Salón, inicio"><span class="full">Mi</span>&nbsp;<span class="amp">Salón</span>${sub ? `<small>${sub}</small>` : ''}</a>`;
 // Menú según los permisos del usuario
 function navVisible() { return NAV.map(([g, links]) => [g, links.filter(([r]) => puedeRuta(r))]).filter(([, l]) => l.length); }
 function navCounts() {
@@ -2113,12 +2113,12 @@ function recordatoriosPanel() {
 /* ---------- Acceso al panel ---------- */
 function authArtPanel() {
   const ims = ['s4', 's9', 's13', 's10', 's2', 's6'].map(id => Q.serv(id)).filter(Boolean);
-  return `<div class="auth-art"><div class="auth-collage" aria-hidden="true">${ims.map((s, i) => `<span style="--i:${i}">${servImg(s)}</span>`).join('')}</div><a class="logo" href="#portal">Yo<span class="amp">&amp;</span>Es</a><div><h1>El panel de <em>tu salón</em>.</h1><p>Agenda, ventas, clientes, inventario, empleados y finanzas en un solo lugar.</p></div><span class="small" style="color:rgba(255,255,255,.62)">Acceso solo para el equipo</span></div>`;
+  return `<div class="auth-art"><div class="auth-collage" aria-hidden="true">${ims.map((s, i) => `<span style="--i:${i}">${servImg(s)}</span>`).join('')}</div><a class="logo" href="#portal">Mi&nbsp;<span class="amp">Salón</span></a><div><h1>El panel de <em>tu salón</em>.</h1><p>Agenda, ventas, clientes, inventario, empleados y finanzas en un solo lugar.</p></div><span class="small" style="color:rgba(255,255,255,.62)">Acceso solo para el equipo</span></div>`;
 }
 function renderCaido(motivo, donde) {
   const app = $('#app'); app.dataset.shell = 'auth';
   document.title = 'Sin conexión · Mi Salón';
-  app.innerHTML = `<main id="main" tabindex="-1" class="caido"><a class="logo" href="#portal">Yo<span class="amp">&amp;</span>Es</a>
+  app.innerHTML = `<main id="main" tabindex="-1" class="caido"><a class="logo" href="#portal">Mi&nbsp;<span class="amp">Salón</span></a>
     <span class="caido-ic">${ic('wifi')}</span>
     <h1>No pudimos conectar con el salón</h1>
     <p>${h(motivo || 'Revisa tu conexión a internet.')}</p>

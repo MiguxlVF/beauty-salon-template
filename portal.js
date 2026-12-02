@@ -101,7 +101,7 @@ function pagosHTML() { return `<ul class="pay-list" aria-label="Formas de pago e
 function appMock() {
   const s = S.servicios.filter(x => x.activo !== false).slice(0, 3);
   return `<div class="phone" aria-hidden="true"><div class="phone-screen">
-    <div class="pm-top"><span class="logo">Yo<span class="amp">&amp;</span>Es</span>${ic('user', 'ico-sm')}</div>
+    <div class="pm-top"><span class="logo">Mi&nbsp;<span class="amp">Salón</span></span>${ic('user', 'ico-sm')}</div>
     <div class="pm-next"><span class="pm-k">Tu próxima cita</span><b>Viernes · 10:30</b><span>${h(s[0] ? s[0].nombre : 'Corte')}</span><span class="pm-ok">${ic('check', 'ico-sm')}Confirmada por WhatsApp</span></div>
     <span class="pm-k pm-sec">Servicios</span>
     ${s.map(x => `<div class="pm-row">${servImg(x, '', 'thumb sm')}<span><b>${h(x.nombre)}</b><small>desde ${U.money0(desde(x))}</small></span><i>${ic('plus', 'ico-sm')}</i></div>`).join('')}
@@ -161,7 +161,7 @@ function nosotrosSeccion() {
     <div class="about-grid">
       <div class="about-logo"><img src="${FOTOS.logo}" alt="Logo de Mi Salón" width="1254" height="1254" loading="lazy"></div>
       <div class="about-copy">${lxEyebrow('01 · Nosotros')}
-        <h2 id="t-about" class="lx-title">${lxLines('Conoce <em>Yo&nbsp;&amp;&nbsp;Es.</em>')}</h2>
+        <h2 id="t-about" class="lx-title">${lxLines('Conoce <em>Mi&nbsp;Salón.</em>')}</h2>
         <p class="lx-lead">${h(SALON.datos.bienvenida || DATOS_BASE.bienvenida)}</p>
         ${cats.length ? `<ul class="about-cats" aria-label="Categorías">${cats.map((ct, i) => `<li><span class="num">${n2(i)}</span>${h(ct)}</li>`).join('')}</ul>` : ''}
         <dl class="about-stats">${stats.map(([n, s, p]) => `<div><dt>${n === 1 ? s : p}</dt><dd class="num">${n}</dd></div>`).join('')}<div class="st-hours"><dt>Horario</dt><dd>${h(horarioTexto())}</dd></div></dl>
@@ -209,7 +209,7 @@ function pInicio() {
     [c ? 'Mis citas' : 'Mi cuenta', c ? 'Próximas citas e historial' : 'Entra o crea tu cuenta gratis', c ? 'href="#portal-citas"' : 'href="#portal-entrar"', ''],
     ['Descarga la app', 'Android y iPhone', 'href="#portal" data-act="p-ir-app"', ''],
   ];
-  const lineas = c ? ['Hola,', `<em>${h(nombre1(c))}.</em>`] : ['Cabello, uñas', 'y maquillaje', '<em>en Yo&nbsp;&amp;&nbsp;Es</em>'];
+  const lineas = c ? ['Hola,', `<em>${h(nombre1(c))}.</em>`] : ['Cabello, uñas', 'y maquillaje', '<em>en Mi&nbsp;Salón</em>'];
   const tk = TK.seccion();
   return `<section class="p-hero lx-hero" aria-labelledby="t-hero">
     <div class="lx-bg" aria-hidden="true"></div>
@@ -593,7 +593,7 @@ function pPerfil() {
 /* ---------- Entrar y registrarse ---------- */
 function authArt() {
   const ims = ['s4', 's8', 's10', 's9', 's11', 's14'].map(id => Q.serv(id)).filter(Boolean);
-  return `<div class="auth-art"><div class="auth-collage" aria-hidden="true">${ims.map((s, i) => `<span style="--i:${i}">${servImg(s)}</span>`).join('')}</div><a class="logo" href="#portal">Yo<span class="amp">&amp;</span>Es</a><div><h1>Reserva tu próxima cita en <em>un minuto</em>.</h1><p>Mira precios, elige día y hora, y recibe la confirmación por WhatsApp.</p></div><span class="small" style="color:rgba(255,255,255,.62)">Salón de belleza · ${h(horarioTexto())}</span><span class="rings" aria-hidden="true"></span></div>`;
+  return `<div class="auth-art"><div class="auth-collage" aria-hidden="true">${ims.map((s, i) => `<span style="--i:${i}">${servImg(s)}</span>`).join('')}</div><a class="logo" href="#portal">Mi&nbsp;<span class="amp">Salón</span></a><div><h1>Reserva tu próxima cita en <em>un minuto</em>.</h1><p>Mira precios, elige día y hora, y recibe la confirmación por WhatsApp.</p></div><span class="small" style="color:rgba(255,255,255,.62)">Salón de belleza · ${h(horarioTexto())}</span><span class="rings" aria-hidden="true"></span></div>`;
 }
 function pEntrar() {
   return `<div class="auth">${authArt()}<div class="auth-form"><form data-form="p-entrar" novalidate>

@@ -119,7 +119,7 @@ const TK = (() => {
   function pintar() {
     const { el, vs } = show;
     el.innerHTML = `<div class="tk-show-bg" aria-hidden="true"></div>
-      <header class="tk-show-top"><span class="logo">Yo<span class="amp">&amp;</span>Es</span><span class="tk-count num" aria-live="polite"></span>
+      <header class="tk-show-top"><span class="logo">Mi&nbsp;<span class="amp">Salón</span></span><span class="tk-count num" aria-live="polite"></span>
         <span class="tk-show-btns"><button type="button" class="tk-ctl" data-tk="sonido" aria-label="Activar sonido">${ic('muted')}</button><button type="button" class="tk-ctl" data-tk="pantalla" aria-label="Pantalla completa">${ic('expand')}</button><button type="button" class="tk-ctl tk-x" data-tk="cerrar" aria-label="Cerrar presentación">${ic('x')}</button></span></header>
       <div class="tk-stage"><button type="button" class="tk-nav prev" data-tk="prev" aria-label="Video anterior">${ic('left')}</button><div class="tk-frame"></div><button type="button" class="tk-nav next" data-tk="next" aria-label="Video siguiente">${ic('right')}</button></div>
       <footer class="tk-show-foot"><div class="tk-bars" aria-hidden="true">${vs.map(() => '<i><b></b></i>').join('')}</div><p class="tk-title"></p>

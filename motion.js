@@ -52,7 +52,7 @@ const MOTION = (() => {
     const d = document.createElement('div');
     d.className = 'splash';
     d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = `<div class="splash-in"><span class="sp-yo">Yo</span><span class="sp-amp">&amp;</span><span class="sp-es">Es</span></div><span class="sp-line"></span><span class="sp-sub">Salón de belleza</span>`;
+    d.innerHTML = `<div class="splash-in"><span class="sp-yo">Mi&nbsp;</span><span class="sp-es">Salón</span></div><span class="sp-line"></span><span class="sp-sub">Salón de belleza</span>`;
     document.body.appendChild(d);
     setTimeout(() => d.classList.add('out'), 1250);
     setTimeout(() => d.remove(), 1900);
